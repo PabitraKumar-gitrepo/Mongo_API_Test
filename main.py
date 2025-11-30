@@ -50,3 +50,12 @@ async def get_coll_data():
     async for document in cursor:
         items.append(remove_id_helper(document))
     return items
+
+### Added same getdata function with different name to test after pushing to git  if any code changes
+@app.get("/testapimongodb/showdata")
+async def show_coll_data():
+    items=[]
+    cursor=db_coll.find({})
+    async for document in cursor:
+        items.append(remove_id_helper(document))
+    return items
